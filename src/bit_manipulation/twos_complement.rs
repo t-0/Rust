@@ -51,11 +51,11 @@ pub fn twos_complement(number: i32) -> Result<String, String> {
 
     // Calculate the number of bits needed for the binary representation
     // (excluding the sign bit in the original representation)
-    let binary_number_length = format!("{:b}", number.abs()).len();
+    let binary_number_length = format!("{:b}", (number as i64).abs()).len();
 
     // Calculate two's complement value
     // This is equivalent to: abs(number) - 2^binary_number_length
-    let twos_complement_value = (number.abs() as i64) - (1_i64 << binary_number_length);
+    let twos_complement_value = (number as i64).abs() - (1_i64 << binary_number_length);
 
     // Format as binary string (removing the negative sign)
     let mut twos_complement_str = format!("{:b}", twos_complement_value.abs());
@@ -133,5 +133,13 @@ mod tests {
         assert_eq!(twos_complement(-16).unwrap(), "0b110000");
         assert_eq!(twos_complement(-32).unwrap(), "0b1100000");
         assert_eq!(twos_complement(-64).unwrap(), "0b11000000");
+    }
+
+    #[test]
+    fn test_i32_min_does_not_panic() {
+        assert_eq!(
+            twos_complement(i32::MIN).unwrap(),
+            format!("0b11{}", "0".repeat(31))
+        );
     }
 }
